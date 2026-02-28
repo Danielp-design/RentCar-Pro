@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentCar Pro - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">🚗 RentCar Pro</div>
+        <nav>
+            <button onclick="showSection('dashboard')" id="nav-dashboard" class="active">📊 Dashboard</button>
+            <button onclick="showSection('inventory')" id="nav-inventory">🚘 Gestión Flota</button>
+            <button onclick="showSection('finances')" id="nav-finances">💰 Finanzas</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="stats-container">
+            <div class="stat-card">
+                <h4>Total Vehículos</h4>
+                <p id="stat-total">0</p>
+            </div>
+            <div class="stat-card success">
+                <h4>Disponibles</h4>
+                <p id="stat-available">0</p>
+            </div>
+            <div class="stat-card primary">
+                <h4>Balance Caja</h4>
+                <p id="stat-balance">$0.00</p>
+            </div>
+        </header>
+
+        <section id="dashboard" class="content-section active">
+            <h2>Disponibilidad en Tiempo Real</h2>
+            <div id="cars-grid" class="car-grid"></div>
+        </section>
+
+        <section id="inventory" class="content-section">
+            <h2>Gestión de Flota</h2>
+            <div class="form-card">
+                <input type="text" id="car-brand" placeholder="Marca">
+                <input type="text" id="car-model" placeholder="Modelo">
+                <input type="text" id="car-plate" placeholder="Placa">
+                <input type="number" id="car-price" placeholder="Precio/Día ($)">
+                <button class="btn-main" onclick="addCar()">+ Registrar Auto</button>
+            </div>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vehículo</th>
+                            <th>Placa</th>
+                            <th>Precio/Día</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="finances" class="content-section">
+            <h2>Libro Contable</h2>
+            <div class="form-card">
+                <input type="text" id="trans-desc" placeholder="Descripción">
+                <input type="number" id="trans-amount" placeholder="Monto ($)">
+                <select id="trans-type">
+                    <option value="income">Ingreso (+)</option>
+                    <option value="expense">Gasto (-)</option>
+                </select>
+                <button class="btn-main" onclick="addTransaction()">Registrar Pago</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Tipo</th>
+                            <th>Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="finance-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
